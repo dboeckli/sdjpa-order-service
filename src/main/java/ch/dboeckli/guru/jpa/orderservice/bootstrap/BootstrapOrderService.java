@@ -17,7 +17,8 @@ public class BootstrapOrderService {
 
     @Transactional
     public void demonstrateLazyLoading(Long singleOrderHeaderId) {
-        OrderHeader orderHeader = orderHeaderRepository.findById(singleOrderHeaderId).orElse(null);
+        OrderHeader orderHeader = orderHeaderRepository.findById(singleOrderHeaderId)
+            .orElseThrow(() -> new IllegalStateException("OrderHeader not found for id " + singleOrderHeaderId));
         orderHeader.getOrderLines().forEach(orderLine -> {
             log.info("### Product Description: {}", orderLine.getProduct().getDescription());
 

@@ -29,6 +29,8 @@ public class TestDataLoader implements CommandLineRunner {
 
     public static final int ORDERS_TO_CREATE = 100;
 
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
+
     private final OrderHeaderRepository orderHeaderRepository;
 
     private final CustomerRepository customerRepository;
@@ -107,8 +109,9 @@ public class TestDataLoader implements CommandLineRunner {
         return savedOrder;
     }
 
-    private void demonstrateLazyLoading(Long singleOrderHeaderId) {
-        OrderHeader orderHeader = orderHeaderRepository.findById(singleOrderHeaderId).orElse(null);
+    void demonstrateLazyLoading(Long singleOrderHeaderId) {
+        OrderHeader orderHeader = orderHeaderRepository.findById(singleOrderHeaderId)
+            .orElseThrow(() -> new IllegalStateException("OrderHeader not found for id " + singleOrderHeaderId));
         orderHeader.getOrderLines().forEach(orderLine -> {
             log.info("### Product Description: {}", orderLine.getProduct().getDescription());
 
@@ -131,7 +134,7 @@ public class TestDataLoader implements CommandLineRunner {
         products.forEach(product -> {
             OrderLine orderLine = new OrderLine();
             orderLine.setProduct(product);
-            orderLine.setQuantityOrdered(new SecureRandom().nextInt(20));
+            orderLine.setQuantityOrdered(SECURE_RANDOM.nextInt(20));
             orderHeader.addOrderLine(orderLine);
         });
         orderHeaderRepository.save(orderHeader);
@@ -147,7 +150,7 @@ public class TestDataLoader implements CommandLineRunner {
             c1.setCustomerName(customerName);
             c1.setEmail("test@example.com");
             Address address = new Address();
-            address.setAddress("123 Main");
+            address.setStreet("123 Main");
             address.setCity("New Orleans");
             address.setState("LA");
             c1.setAddress(address);

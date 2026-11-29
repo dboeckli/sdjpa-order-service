@@ -47,7 +47,7 @@ class TestDataLoaderIT {
         OrderHeader orderHeader = orderHeaderRepository.findById(id).get();
 
         Address billTo = new Address();
-        billTo.setAddress("Bill me");
+        billTo.setStreet("Bill me");
         orderHeader.setBillToAddress(billTo);
         orderHeaderRepository.saveAndFlush(orderHeader);
 
@@ -61,17 +61,22 @@ class TestDataLoaderIT {
         Optional<Customer> customer = customerRepository.findCustomerByCustomerNameIgnoreCase(CUSTOMER_NAME_DEMO);
         List<OrderHeader> orders = orderHeaderRepository.findAllByCustomer(customer.get());
 
-        OrderHeader orderHeader = orderHeaderRepository.findById(orders.getFirst().getId()).orElse(null);
+        OrderHeader orderHeader = orderHeaderRepository.findById(orders.getFirst().getId())
+            .orElseThrow(() -> new AssertionError("OrderHeader not found"));
 
-        assertThrows(LazyInitializationException.class, () -> orderHeader.getOrderLines().forEach(orderLine -> {
+        assertThrows(LazyInitializationException.class, () -> iterateOrderLinesWithoutTransaction(orderHeader));
+        log.info("### LazyInitializationException was thrown as expected");
+    }
+
+    private void iterateOrderLinesWithoutTransaction(OrderHeader orderHeader) {
+        orderHeader.getOrderLines().forEach(orderLine -> {
             log.info("### Product Description: {}", orderLine.getProduct().getDescription());
 
             // This should throw LazyInitializationException
             orderLine.getProduct()
                 .getCategories()
                 .forEach(category -> log.info("### Category: {}", category.getDescription()));
-        }));
-        log.info("### LazyInitializationException was thrown as expected");
+        });
     }
 
     @Test

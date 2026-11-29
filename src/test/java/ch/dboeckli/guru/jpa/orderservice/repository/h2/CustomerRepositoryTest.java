@@ -85,7 +85,7 @@ class CustomerRepositoryTest {
         Customer customer = new Customer();
 
         Address address = new Address();
-        address.setAddress(
+        address.setStreet(
                 "123 Main012345678901234567890123456789012345678901012345678901234567890123456789012345678901012345678901234567890123456789012345678901");
         address.setCity(
                 "New Orleans012345678901234567890123456789012345678901012345678901234567890123456789012345678901012345678901234567890123456789012345678901");
@@ -109,7 +109,7 @@ class CustomerRepositoryTest {
         assertAll("Address Validation", () -> assertEquals(4, violations.size()),
 
                 () -> assertTrue(violations.stream()
-                    .anyMatch(violation -> violation.getPropertyPath().toString().equals("address.address")
+                    .anyMatch(violation -> violation.getPropertyPath().toString().equals("address.street")
                             && violation.getMessage().equals("size must be between 0 and 30"))),
                 () -> assertTrue(violations.stream()
                     .anyMatch(violation -> violation.getPropertyPath().toString().equals("address.city")

@@ -1,5 +1,6 @@
 package ch.dboeckli.guru.jpa.orderservice.domain;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
@@ -14,7 +15,8 @@ import java.util.Objects;
 public class Address {
 
     @Size(max = 30)
-    private String address;
+    @Column(name = "address")
+    private String street;
 
     @Size(max = 30)
     private String city;
@@ -31,14 +33,14 @@ public class Address {
             return true;
         if (o == null)
             return false;
-        Class<?> oEffectiveClass = o instanceof HibernateProxy
-                ? ((HibernateProxy) o).getHibernateLazyInitializer().getPersistentClass() : o.getClass();
-        Class<?> thisEffectiveClass = this instanceof HibernateProxy
-                ? ((HibernateProxy) this).getHibernateLazyInitializer().getPersistentClass() : this.getClass();
+        Class<?> oEffectiveClass = o instanceof HibernateProxy oProxy
+                ? oProxy.getHibernateLazyInitializer().getPersistentClass() : o.getClass();
+        Class<?> thisEffectiveClass = this instanceof HibernateProxy thisProxy
+                ? thisProxy.getHibernateLazyInitializer().getPersistentClass() : this.getClass();
         if (thisEffectiveClass != oEffectiveClass)
             return false;
         Address address1 = (Address) o;
-        return getAddress() != null && Objects.equals(getAddress(), address1.getAddress()) && getCity() != null
+        return getStreet() != null && Objects.equals(getStreet(), address1.getStreet()) && getCity() != null
                 && Objects.equals(getCity(), address1.getCity()) && getState() != null
                 && Objects.equals(getState(), address1.getState()) && getZipCode() != null
                 && Objects.equals(getZipCode(), address1.getZipCode());
@@ -46,7 +48,7 @@ public class Address {
 
     @Override
     public final int hashCode() {
-        return Objects.hash(address, city, state, zipCode);
+        return Objects.hash(street, city, state, zipCode);
     }
 
 }
