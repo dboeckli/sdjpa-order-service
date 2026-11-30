@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
@@ -54,7 +55,8 @@ class AddressTest {
 
     @Test
     void equalsWithNullReturnsFalse() {
-        assertNotEquals(address1, null);
+        boolean equalsNull = address1.equals(null);
+        assertFalse(equalsNull);
     }
 
     @Test
