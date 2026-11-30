@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
@@ -28,7 +29,8 @@ class BaseEntityTest {
 
     @Test
     void equalsWithNullReturnsFalse() {
-        assertNotEquals(entity, null);
+        boolean equalsNull = entity.equals(null);
+        assertFalse(equalsNull);
     }
 
     @Test
