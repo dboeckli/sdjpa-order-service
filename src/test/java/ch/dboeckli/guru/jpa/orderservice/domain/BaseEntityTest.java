@@ -7,9 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 
@@ -25,17 +23,18 @@ class BaseEntityTest {
 
     @Test
     void equalsWithSameInstanceReturnsTrue() {
-        assertTrue(entity.equals(entity));
+        assertEquals(entity, entity);
     }
 
     @Test
     void equalsWithNullReturnsFalse() {
-        assertFalse(entity.equals(null));
+        assertNotEquals(entity, null);
     }
 
     @Test
     void equalsWithDifferentTypeReturnsFalse() {
-        assertFalse(entity.equals("not-an-entity"));
+        Object other = "not-an-entity";
+        assertNotEquals(entity, other);
     }
 
     @Test
@@ -54,7 +53,7 @@ class BaseEntityTest {
         TestEntity first = new TestEntity();
         TestEntity second = new TestEntity();
 
-        assertFalse(first.equals(second));
+        assertNotEquals(first, second);
     }
 
     @Test

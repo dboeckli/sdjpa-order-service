@@ -22,4 +22,14 @@ public class OrderApproval extends BaseEntity {
     @ToString.Exclude
     private OrderHeader orderHeader;
 
+    @Override
+    public boolean equals(Object o) {
+        return identityEquals(o);
+    }
+
+    @Override
+    public int hashCode() {
+        return identityHashCode();
+    }
+
 }

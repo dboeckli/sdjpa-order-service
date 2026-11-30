@@ -69,4 +69,14 @@ public class OrderHeader extends BaseEntity {
         orderLine.setOrderHeader(this);
     }
 
+    @Override
+    public boolean equals(Object o) {
+        return identityEquals(o);
+    }
+
+    @Override
+    public int hashCode() {
+        return identityHashCode();
+    }
+
 }

@@ -7,9 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 
@@ -56,32 +54,33 @@ class AddressTest {
 
     @Test
     void equalsWithNullReturnsFalse() {
-        assertFalse(address1.equals(null));
+        assertNotEquals(address1, null);
     }
 
     @Test
     void equalsWithDifferentTypeReturnsFalse() {
-        assertFalse(address1.equals(new Object()));
+        Object other = new Object();
+        assertNotEquals(address1, other);
     }
 
     @Test
     void equalsWithNullFieldsReturnsFalse() {
         Address complete = address("123 Main St", "Springfield", "IL", "62701");
 
-        assertAll(() -> assertFalse(address(null, "Springfield", "IL", "62701").equals(complete)),
-                () -> assertFalse(address("123 Main St", null, "IL", "62701").equals(complete)),
-                () -> assertFalse(address("123 Main St", "Springfield", null, "62701").equals(complete)),
-                () -> assertFalse(address("123 Main St", "Springfield", "IL", null).equals(complete)));
+        assertAll(() -> assertNotEquals(address(null, "Springfield", "IL", "62701"), complete),
+                () -> assertNotEquals(address("123 Main St", null, "IL", "62701"), complete),
+                () -> assertNotEquals(address("123 Main St", "Springfield", null, "62701"), complete),
+                () -> assertNotEquals(address("123 Main St", "Springfield", "IL", null), complete));
     }
 
     @Test
     void equalsWithDifferentFieldsReturnsFalse() {
         Address complete = address("123 Main St", "Springfield", "IL", "62701");
 
-        assertAll(() -> assertFalse(complete.equals(address("456 Elm St", "Springfield", "IL", "62701"))),
-                () -> assertFalse(complete.equals(address("123 Main St", "Other", "IL", "62701"))),
-                () -> assertFalse(complete.equals(address("123 Main St", "Springfield", "XX", "62701"))),
-                () -> assertFalse(complete.equals(address("123 Main St", "Springfield", "IL", "00000"))));
+        assertAll(() -> assertNotEquals(complete, address("456 Elm St", "Springfield", "IL", "62701")),
+                () -> assertNotEquals(complete, address("123 Main St", "Other", "IL", "62701")),
+                () -> assertNotEquals(complete, address("123 Main St", "Springfield", "XX", "62701")),
+                () -> assertNotEquals(complete, address("123 Main St", "Springfield", "IL", "00000")));
     }
 
     @Test
@@ -95,7 +94,7 @@ class AddressTest {
         proxy.setZipCode(address1.getZipCode());
 
         assertAll(() -> assertEquals(address1, proxy), () -> assertEquals(proxy, address1),
-                () -> assertTrue(proxy.equals(proxy)));
+                () -> assertEquals(proxy, proxy));
     }
 
     @Test

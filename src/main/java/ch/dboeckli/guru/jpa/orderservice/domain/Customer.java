@@ -45,4 +45,14 @@ public class Customer extends BaseEntity {
     @ToString.Exclude
     private Set<OrderHeader> orders = new LinkedHashSet<>();
 
+    @Override
+    public boolean equals(Object o) {
+        return identityEquals(o);
+    }
+
+    @Override
+    public int hashCode() {
+        return identityHashCode();
+    }
+
 }
