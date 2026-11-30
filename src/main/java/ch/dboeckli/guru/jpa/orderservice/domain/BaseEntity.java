@@ -30,6 +30,15 @@ public abstract class BaseEntity {
 
     @Override
     public boolean equals(Object o) {
+        return identityEquals(o);
+    }
+
+    @Override
+    public int hashCode() {
+        return identityHashCode();
+    }
+
+    protected boolean identityEquals(Object o) {
         if (this == o)
             return true;
         if (o == null)
@@ -44,8 +53,7 @@ public abstract class BaseEntity {
         return getId() != null && Objects.equals(getId(), that.getId());
     }
 
-    @Override
-    public int hashCode() {
+    protected int identityHashCode() {
         return this instanceof HibernateProxy thisProxy
                 ? thisProxy.getHibernateLazyInitializer().getPersistentClass().hashCode() : getClass().hashCode();
     }

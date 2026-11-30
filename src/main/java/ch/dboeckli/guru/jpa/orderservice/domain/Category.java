@@ -26,4 +26,14 @@ public class Category extends BaseEntity {
     @ToString.Exclude
     private Set<Product> products;
 
+    @Override
+    public boolean equals(Object o) {
+        return identityEquals(o);
+    }
+
+    @Override
+    public int hashCode() {
+        return identityHashCode();
+    }
+
 }
