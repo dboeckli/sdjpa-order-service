@@ -1,5 +1,13 @@
 # Spring Data JPA Order Service
 
+[![Maven Build](https://github.com/dboeckli/sdjpa-order-service/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/sdjpa-order-service/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-order-service&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-order-service)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-order-service&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-order-service)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-order-service&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-order-service)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-order-service&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-order-service)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-order-service&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-order-service)
+
 Spring Boot 4 / Spring Data JPA capstone project on Java 25, implementing an order service with
 customers, products, categories, orders, order lines and order approvals. It demonstrates JPA
 relationship mappings (1:N, bidirectional 1:1, M:N via join table), embedded types, optimistic
@@ -214,7 +222,7 @@ provides MySQL.
 Allow the kit source (GitHub without cloning):
 
 ```powershell
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ```
 
 Start a new sandbox:
@@ -243,3 +251,8 @@ one) or start via `./mvnw spring-boot:run -Dspring-boot.run.profiles=h2`.
 The sandbox mounts the repo via filesystem passthrough, which blocks symlinks — Spotless's `npm install`
 (prettier) would fail with `EPERM` unless npm skips bin links. The kit sets `npm_config_bin_links=false`
 globally, so no manual export is needed.
+
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Data courses on Udemy.
